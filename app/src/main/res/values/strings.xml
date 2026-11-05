@@ -3,4 +3,7 @@
     <string name="predpoved_nadpis">Zítra ve Zlíně</string>
     <string name="predpoved_podrobnosti">Polojasno, 18 °C, slabý vítr</string>
     <string name="akce_podrobnosti">Podrobnosti</string>
+    <string name="uvodni_text">Meteo deník — David Bazso</string>
+    <string name="text_po_kliknuti">Dnes bylo 21 °C a jasno.</string>
+    <string name="akce_zmen_text">Zapsat dnešní počasí</string>
 </resources>

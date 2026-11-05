@@ -1,9 +1,12 @@
 package cz.utb.meteodenik
 
+import android.content.IntentFilter
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -20,44 +23,100 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import cz.utb.meteodenik.ui.theme.MeteoDenikTheme
+import cz.utb.meteodenik.ui.SeznamMestObrazovka // Import nové obrazovky, kterou jsi vytvořil v kroku 4
+
+// 1. Vlastní štítek pro snadné vyhledávání v Logcatu
+private const val TAG = "Cyklus"
 
 class MainActivity : ComponentActivity() {
+
+    // Inicializace přijímače pro zachycení broadcastu z tlačítka
+    private val receiver = ZaznamUlozenReceiver { mesto ->
+        Log.d(TAG, "MainActivity dostala zprávu o uložení: $mesto")
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Logování prvního kroku životního cyklu
+        Log.d(TAG, "MainActivity  onCreate   (savedInstanceState = $savedInstanceState)")
+
         enableEdgeToEdge()
         setContent {
-            MeteoDenikTheme { // Pokud ti tohle svítí červeně, použij název tvé Theme (např. MeteodenikTheme)
+            MeteoDenikTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    // 4. Zapojení
-                    MeteoObrazovka(modifier = Modifier.padding(innerPadding))
+                    Box(modifier = Modifier.padding(innerPadding)) {
+                        // Zde voláme novou obrazovku ze cvičení 5.2
+                        SeznamMestObrazovka()
+                    }
                 }
             }
         }
     }
+
+    override fun onStart() {
+        super.onStart()
+        Log.d(TAG, "MainActivity  onStart")
+
+        // Zapnutí receiveru, když je obrazovka vidět
+        ContextCompat.registerReceiver(
+            this,
+            receiver,
+            IntentFilter(ZaznamUlozenReceiver.ACTION_ZAZNAM_ULOZEN),
+            ContextCompat.RECEIVER_NOT_EXPORTED
+        )
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Log.d(TAG, "MainActivity  onResume")
+    }
+
+    override fun onPause() {
+        super.onPause()
+        Log.d(TAG, "MainActivity  onPause")
+    }
+
+    override fun onStop() {
+        super.onStop()
+        Log.d(TAG, "MainActivity  onStop")
+
+        // Vypnutí receiveru, když obrazovka zmizí
+        unregisterReceiver(receiver)
+    }
+
+    override fun onRestart() {
+        super.onRestart()
+        Log.d(TAG, "MainActivity  onRestart")
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        Log.d(TAG, "MainActivity  onDestroy  (isFinishing = $isFinishing)")
+    }
 }
 
-// 3. Vlastní composable funkce
+// ---------------------------------------------------------
+// Tvůj kód z lekce 3 tu normálně zůstává, jen se teď nevolá
+// ---------------------------------------------------------
+
 @Composable
 fun MeteoObrazovka(modifier: Modifier = Modifier) {
-    // 5. Stav - pamatuje si, jestli už uživatel kliknul.
-    // POZOR: Pokud ti 'by' svítí červeně, klikni na něj a dej Alt+Enter -> Import 'getValue' a 'setValue'
     var zapsano by remember { mutableStateOf(false) }
 
     Column(modifier = modifier.padding(16.dp)) {
         Text(
-            // 6. Výběr textu podle stavu (bez natvrdo napsaných textů)
             text = if (zapsano) {
                 stringResource(R.string.text_po_kliknuti)
             } else {
                 stringResource(R.string.uvodni_text)
             },
-            // 7. Barva z motivu (bez HEX kódu)
             color = MaterialTheme.colorScheme.primary
         )
 
         Button(
-            // Při kliknutí se stav změní na true a obrazovka se sama překreslí
             onClick = { zapsano = true }
         ) {
             Text(text = stringResource(R.string.akce_zmen_text))
@@ -65,11 +124,10 @@ fun MeteoObrazovka(modifier: Modifier = Modifier) {
     }
 }
 
-// Úprava náhledu (Preview)
 @Preview(showBackground = true)
 @Composable
 fun MeteoObrazovkaPreview() {
-    MeteoDenikTheme { // Stejně jako nahoře, použij název tvé Theme
+    MeteoDenikTheme {
         MeteoObrazovka()
     }
 }

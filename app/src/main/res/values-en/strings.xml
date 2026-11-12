@@ -26,6 +26,9 @@
     <string name="seznam_titulek_pocet">My cities — %1$s</string>
     <string name="detail_souhrn">%1$s is currently at %2$.1f °C</string>
 
+    <string name="poloha_souradnice">Your location: %1$.4f, %2$.4f</string>
+    <string name="poloha_nenalezena">Location enabled, but currently unknown.</string>
+
     <plurals name="pocet_zaznamu">
         <item quantity="one">%1$d record</item>
         <item quantity="other">%1$d records</item>

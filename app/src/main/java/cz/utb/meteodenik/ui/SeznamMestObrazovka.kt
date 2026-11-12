@@ -1,41 +1,59 @@
 package cz.utb.meteodenik.ui
 
 import android.content.Intent
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import cz.utb.meteodenik.DetailMestaActivity
 import cz.utb.meteodenik.R
 import cz.utb.meteodenik.ZaznamUlozenReceiver
+import cz.utb.meteodenik.model.UKAZKOVA_MESTA
 
 @Composable
 fun SeznamMestObrazovka() {
     val context = LocalContext.current
 
     Column {
-        // Tlačítko 1: Explicitní intent (otevře detail)
-        Button(onClick = {
-            val intent = Intent(context, DetailMestaActivity::class.java).apply {
-                putExtra(DetailMestaActivity.EXTRA_MESTO, "Zlín")
-                putExtra(DetailMestaActivity.EXTRA_TEPLOTA, 21.4)
+        // Dynamické vykreslení seznamu měst
+        UKAZKOVA_MESTA.forEach { mesto ->
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable {
+                        // Explicitní intent, který předává data KONKRÉTNÍHO města
+                        val intent = Intent(context, DetailMestaActivity::class.java).apply {
+                            putExtra(DetailMestaActivity.EXTRA_MESTO, mesto.nazev)
+                            putExtra(DetailMestaActivity.EXTRA_TEPLOTA, mesto.teplota)
+                        }
+                        context.startActivity(intent)
+                    }
+                    .padding(16.dp)
+            ) {
+                Text(text = mesto.nazev)
+                Text(text = stringResource(R.string.teplota_format, mesto.teplota))
             }
-            context.startActivity(intent)
-        }) {
-            Text(stringResource(R.string.otevri_detail))
         }
 
-        // Tlačítko 2: Odeslání Broadcastu (přijme ho náš Receiver)
-        Button(onClick = {
-            context.sendBroadcast(
-                Intent(ZaznamUlozenReceiver.ACTION_ZAZNAM_ULOZEN).apply {
-                    setPackage(context.packageName)
-                    putExtra(ZaznamUlozenReceiver.EXTRA_MESTO, "Zlín")
-                }
-            )
-        }) {
+        // Původní tlačítko pro test BroadcastReceiveru z minula
+        Button(
+            onClick = {
+                context.sendBroadcast(
+                    Intent(ZaznamUlozenReceiver.ACTION_ZAZNAM_ULOZEN).apply {
+                        setPackage(context.packageName)
+                        putExtra(ZaznamUlozenReceiver.EXTRA_MESTO, "Zlín")
+                    }
+                )
+            },
+            modifier = Modifier.padding(16.dp)
+        ) {
             Text(stringResource(R.string.poslat_zpravu))
         }
     }

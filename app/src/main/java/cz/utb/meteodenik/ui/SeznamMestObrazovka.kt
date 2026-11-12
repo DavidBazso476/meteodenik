@@ -36,6 +36,7 @@ fun SeznamMestObrazovka() {
             modifier = Modifier.padding(16.dp)
         )
 
+        // Dynamické vykreslení seznamu měst
         UKAZKOVA_MESTA.forEach { mesto ->
             Column(
                 modifier = Modifier

@@ -22,7 +22,20 @@ fun SeznamMestObrazovka() {
     val context = LocalContext.current
 
     Column {
-        // Dynamické vykreslení seznamu měst
+        // Volání karty pro polohu
+        PolohaKarta(onPolohaPovolena = {})
+
+        // Dynamický titulek s počtem
+        val pocet = UKAZKOVA_MESTA.size
+        Text(
+            text = stringResource(
+                R.string.seznam_titulek_pocet,
+                androidx.compose.ui.res.pluralStringResource(R.plurals.pocet_zaznamu, pocet, pocet)
+            ),
+            style = androidx.compose.material3.MaterialTheme.typography.headlineSmall,
+            modifier = Modifier.padding(16.dp)
+        )
+
         UKAZKOVA_MESTA.forEach { mesto ->
             Column(
                 modifier = Modifier

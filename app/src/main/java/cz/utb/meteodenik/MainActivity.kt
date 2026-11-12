@@ -6,7 +6,6 @@ import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -24,8 +23,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import cz.utb.meteodenik.ui.MestaObrazovka
 import cz.utb.meteodenik.ui.theme.MeteoDenikTheme
-import cz.utb.meteodenik.ui.SeznamMestObrazovka // Import nové obrazovky, kterou jsi vytvořil v kroku 4
 
 // 1. Vlastní štítek pro snadné vyhledávání v Logcatu
 private const val TAG = "Cyklus"
@@ -46,12 +45,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MeteoDenikTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Box(modifier = Modifier.padding(innerPadding)) {
-                        // Zde voláme novou obrazovku ze cvičení 5.2
-                        SeznamMestObrazovka()
-                    }
-                }
+                // MestaObrazovka už má v sobě Scaffold a řeší odsazení (innerPadding) sama,
+                // takže z hlavní aktivity můžeme starý Scaffold smazat.
+                MestaObrazovka()
             }
         }
     }

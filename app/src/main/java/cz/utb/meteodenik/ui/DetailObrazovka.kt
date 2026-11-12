@@ -20,7 +20,6 @@ fun DetailObrazovka(mesto: String, teplota: Double) {
             text = if (teplota.isNaN()) {
                 stringResource(R.string.teplota_chybi)
             } else {
-                // Tady předáváme oba parametry najednou
                 stringResource(R.string.detail_souhrn, mesto, teplota)
             }
         )

@@ -1,6 +1,7 @@
 package cz.utb.meteodenik.ui
 
 import android.Manifest
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -83,8 +84,28 @@ fun PolohaKarta(onPolohaPovolena: () -> Unit) {
 
     Column(modifier = Modifier.padding(16.dp)) {
         when (stav) {
-            StavOpravneni.UDELENO ->
-                Text(stringResource(R.string.poloha_povolena))
+            StavOpravneni.UDELENO -> {
+                val locationManager = context.getSystemService(Context.LOCATION_SERVICE) as android.location.LocationManager
+
+                // Nejprve získáme surové formátovací řetězce MIMO try/catch
+                val textNenalezena = stringResource(R.string.poloha_nenalezena)
+                val textSouradniceFormat = stringResource(R.string.poloha_souradnice)
+                val textBezOpravneni = stringResource(R.string.poloha_bez_opravneni)
+
+                var finalniText = textNenalezena
+
+                try {
+                    val location = locationManager.getLastKnownLocation(android.location.LocationManager.NETWORK_PROVIDER)
+                    if (location != null) {
+                        // Zde použijeme String.format pro vložení parametrů (to composable není)
+                        finalniText = String.format(textSouradniceFormat, location.latitude, location.longitude)
+                    }
+                } catch (e: SecurityException) {
+                    finalniText = textBezOpravneni
+                }
+
+                Text(text = finalniText)
+            }
 
             StavOpravneni.ODMITNUTO_NATRVALO -> {
                 Text(

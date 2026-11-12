@@ -16,10 +16,12 @@ private const val TAG = "Cyklus"
 @Composable
 fun DetailObrazovka(mesto: String, teplota: Double) {
     Column {
-        Text(text = "Město: $mesto")
         Text(
-            text = if (teplota.isNaN()) stringResource(R.string.teplota_chybi)
-            else stringResource(R.string.teplota_format, teplota)
+            text = if (teplota.isNaN()) {
+                stringResource(R.string.teplota_chybi)
+            } else {
+                stringResource(R.string.detail_souhrn, mesto, teplota)
+            }
         )
         SdiletTlacitko(mesto, teplota)
     }

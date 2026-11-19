@@ -198,7 +198,7 @@ private fun SeznamMestObsah(
     onSmazatMesto: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    // Rozepsaný text patří jednomu poli: rememberSaveable v UI, ne ViewModel
+    // Rozepsaný text je lokální vstupní stav jediného pole bez aplikační logiky, proto patří do rememberSaveable v UI a nezatěžuje ViewModel.
     var rozepsanyNazev by rememberSaveable { mutableStateOf("") }
     var jeDuplikat by rememberSaveable { mutableStateOf(false) }
 

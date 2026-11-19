@@ -44,6 +44,9 @@
     <string name="mesto_smazat">Smazat</string>
     <string name="mesto_smazat_popis">Smazat město %1$s</string>
 
+    <string name="zpet">Zpět</string>
+
+
     <plurals name="mesta_pocet">
         <item quantity="one">%1$d město</item>
         <item quantity="few">%1$d města</item>

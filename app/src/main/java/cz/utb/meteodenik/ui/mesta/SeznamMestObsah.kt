@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import cz.utb.meteodenik.R
+import cz.utb.meteodenik.ui.popisStavu
 
 @Composable
 fun SeznamMestObsah(
@@ -69,9 +70,12 @@ fun MestoKarta(radek: MestoSPocasim, modifier: Modifier = Modifier) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(text = radek.mesto.nazev, style = MaterialTheme.typography.titleMedium)
             Text(
-                text = radek.pocasi?.let { stringResource(R.string.teplota_format, it.teplotaC) }
-                    ?: stringResource(R.string.teplota_chybi),
-                style = MaterialTheme.typography.bodyMedium
+                text = radek.pocasi?.let { pocasi ->
+                    val popis = stringResource(pocasi.stav.popisStavu())
+                    stringResource(R.string.mesto_teplota_a_stav, pocasi.teplotaC, popis)
+                } ?: stringResource(R.string.teplota_chybi),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }

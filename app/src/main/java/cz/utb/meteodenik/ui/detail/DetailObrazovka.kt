@@ -45,28 +45,10 @@ private fun DetailObsah(
                 .padding(insety)
                 .padding(16.dp)
         ) {
-            val mesto = stav.mesto
-            if (mesto == null) {
-                Text(
-                    text = stringResource(R.string.mesto_nezname),
-                    style = MaterialTheme.typography.headlineMedium
-                )
-            } else {
-                Text(
-                    text = mesto.nazev,
-                    style = MaterialTheme.typography.headlineMedium
-                )
-                Text(
-                    text = if (mesto.teplotaC != null) {
-                        stringResource(R.string.teplota_format, mesto.teplotaC)
-                    } else {
-                        stringResource(R.string.mesto_teplota_neznama)
-                    },
-                    style = MaterialTheme.typography.titleLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 8.dp)
-                )
-            }
+            Text(
+                text = stav.mesto?.nazev ?: stringResource(R.string.mesto_nezname),
+                style = MaterialTheme.typography.headlineMedium
+            )
 
             Button(
                 onClick = onZpet,
@@ -84,18 +66,9 @@ private fun DetailObsah(
 private fun DetailObsahPreview() {
     MeteoDenikTheme {
         DetailObsah(
-            stav = DetailUiState(mesto = Mesto(id = 2, nazev = "Brno", teplotaC = 23.1)),
-            onZpet = {}
-        )
-    }
-}
-
-@Preview(name = "Detail — bez teploty", showBackground = true)
-@Composable
-private fun DetailObsahBezTeplotyPreview() {
-    MeteoDenikTheme {
-        DetailObsah(
-            stav = DetailUiState(mesto = Mesto(id = 4, nazev = "Uherské Hradiště", teplotaC = null)),
+            stav = DetailUiState(
+                mesto = Mesto(id = 2, nazev = "Brno", sirka = 49.1951, delka = 16.6068)
+            ),
             onZpet = {}
         )
     }

@@ -19,7 +19,8 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.MeteoDenik"
-        android:localeConfig="@xml/locale_config">
+        android:localeConfig="@xml/locale_config"
+        android:name=".MeteoAplikace">
         <activity
             android:name=".MainActivity"
             android:exported="true"

@@ -19,6 +19,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import cz.utb.meteodenik.R
+import cz.utb.meteodenik.data.nastaveni.JednotkaTeploty
+import cz.utb.meteodenik.model.MestoSPocasim
 
 @Composable
 fun SeznamMestObsah(
@@ -52,6 +54,7 @@ fun SeznamMestObsah(
             items(stav.mesta, key = { it.mesto.id }) { radek ->
                 MestoKarta(
                     radek = radek,
+                    jednotka = stav.jednotka,
                     modifier = Modifier.clickable { onMestoKliknuto(radek.mesto.id) }
                 )
             }
@@ -60,7 +63,11 @@ fun SeznamMestObsah(
 }
 
 @Composable
-fun MestoKarta(radek: MestoSPocasim, modifier: Modifier = Modifier) {
+fun MestoKarta(
+    radek: MestoSPocasim,
+    jednotka: JednotkaTeploty,
+    modifier: Modifier = Modifier
+) {
     Card(
         modifier = modifier
             .fillMaxWidth()
@@ -68,11 +75,12 @@ fun MestoKarta(radek: MestoSPocasim, modifier: Modifier = Modifier) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(text = radek.mesto.nazev, style = MaterialTheme.typography.titleMedium)
-            Text(
-                text = radek.pocasi?.let { stringResource(R.string.teplota_format, it.teplotaC) }
-                    ?: stringResource(R.string.teplota_chybi),
-                style = MaterialTheme.typography.bodyMedium
-            )
+            val pocasi = radek.pocasi
+            if (pocasi == null) {
+                Text(stringResource(R.string.teplota_chybi))
+            } else {
+                Teplota(stupneC = pocasi.teplotaC, jednotka = jednotka)
+            }
         }
     }
 }

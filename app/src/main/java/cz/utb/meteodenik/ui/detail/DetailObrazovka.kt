@@ -2,31 +2,26 @@ package cz.utb.meteodenik.ui.detail
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import cz.utb.meteodenik.R
 import cz.utb.meteodenik.model.MeteoZaznam
 import cz.utb.meteodenik.model.Mesto
 import cz.utb.meteodenik.model.StavPocasi
-import cz.utb.meteodenik.ui.mesta.textProUzivatele
 import cz.utb.meteodenik.ui.popisStavu
 import cz.utb.meteodenik.ui.theme.MeteoDenikTheme
 import java.time.LocalDateTime
@@ -37,13 +32,12 @@ private val formatCasu: DateTimeFormatter = DateTimeFormatter.ofPattern("d. M. y
 @Composable
 fun DetailObrazovka(
     onZpet: () -> Unit,
-    viewModel: DetailViewModel = viewModel()
+    viewModel: DetailViewModel = hiltViewModel()
 ) {
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
 
     DetailObsah(
         stav = stav,
-        onZkusitZnovu = { viewModel.nactiPocasi(vynutitObnovu = true) },
         onZpet = onZpet
     )
 }
@@ -51,7 +45,6 @@ fun DetailObrazovka(
 @Composable
 private fun DetailObsah(
     stav: DetailUiState,
-    onZkusitZnovu: () -> Unit,
     onZpet: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -61,11 +54,6 @@ private fun DetailObsah(
                 .padding(insety)
                 .padding(16.dp)
         ) {
-            if (stav.nacitaSe) {
-                LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-                Spacer(modifier = Modifier.height(12.dp))
-            }
-
             val mesto = stav.mesto
             if (mesto == null) {
                 Text(
@@ -77,24 +65,6 @@ private fun DetailObsah(
                     text = mesto.nazev,
                     style = MaterialTheme.typography.headlineMedium
                 )
-
-                val duvod = stav.chyba
-                if (duvod != null) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = stringResource(duvod.textProUzivatele()),
-                            modifier = Modifier.weight(1f)
-                        )
-                        Button(onClick = onZkusitZnovu) {
-                            Text(stringResource(R.string.akce_zkusit_znovu))
-                        }
-                    }
-                }
 
                 val pocasi = stav.pocasi
                 if (pocasi != null) {
@@ -121,7 +91,7 @@ private fun DetailObsah(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 8.dp)
                     )
-                } else if (!stav.nacitaSe && duvod == null) {
+                } else {
                     Text(
                         text = stringResource(R.string.teplota_chybi),
                         style = MaterialTheme.typography.titleLarge,
@@ -156,7 +126,6 @@ private fun DetailObsahPreview() {
                     stav = StavPocasi.POLOJASNO
                 )
             ),
-            onZkusitZnovu = {},
             onZpet = {}
         )
     }
@@ -168,7 +137,6 @@ private fun DetailObsahNeznamePreview() {
     MeteoDenikTheme {
         DetailObsah(
             stav = DetailUiState(mesto = null),
-            onZkusitZnovu = {},
             onZpet = {}
         )
     }

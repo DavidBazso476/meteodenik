@@ -50,6 +50,10 @@ fun SeznamMestObrazovka(
             }
             SeznamMestObsah(
                 stav = stav,
+                onHledanyTextZmenen = viewModel::onHledanyTextZmenen,
+                onVyhledej = viewModel::vyhledejMesta,
+                onPridejMesto = viewModel::pridejMesto,
+                onSmazMesto = viewModel::smazMesto,
                 onZkusitZnovu = { viewModel.obnov(vynutit = true) },
                 onMestoKliknuto = onMestoKliknuto
             )

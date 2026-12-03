@@ -75,6 +75,11 @@
     <string name="teplota_s_jednotkou">%1$.1f %2$s</string>
     <string name="prepnout_jednotky">°C / °F</string>
 
+    <string name="hledat_mesto_napoveda">Add city (e.g. Brno)</string>
+    <string name="akce_hledat">Search</string>
+    <string name="akce_smazat">Delete</string>
+    <string name="seznam_prazdny">No cities yet. Search and add your first city.</string>
+
 
     <plurals name="mesta_pocet">
         <item quantity="one">%1$d city</item>

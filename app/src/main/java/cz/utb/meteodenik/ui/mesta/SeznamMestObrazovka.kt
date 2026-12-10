@@ -63,6 +63,7 @@ fun SeznamMestObrazovka(
                     Text("Aktualizovat hned")
                 }
             }
+            HistorieSekce()
             SeznamMestObsah(
                 stav = stav,
                 onHledanyTextZmenen = viewModel::onHledanyTextZmenen,

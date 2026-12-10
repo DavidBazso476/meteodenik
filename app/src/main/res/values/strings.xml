@@ -80,6 +80,12 @@
     <string name="akce_smazat">Smazat</string>
     <string name="seznam_prazdny">Zatím nemáte žádná města. Vyhledejte a přidejte první.</string>
 
+    <string name="export_csv">Export CSV</string>
+    <string name="export_csv_popis">Sdílet export CSV</string>
+    <string name="export_chooser">Sdílet MeteoDeník</string>
+    <string name="export_selhal">Export CSV se nezdařil.</string>
+    <string name="vyber_obrazek">Vybrat obrázek města</string>
+    <string name="obrazek_mesta">Obrázek města</string>
 
     <plurals name="mesta_pocet">
         <item quantity="one">%1$d město</item>

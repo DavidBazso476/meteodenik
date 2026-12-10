@@ -1,5 +1,6 @@
 package cz.utb.meteodenik.ui.mesta
 
+import android.content.ContentUris
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,15 +18,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import cz.utb.meteodenik.R
+import cz.utb.meteodenik.data.MestaKontrakt
 import cz.utb.meteodenik.prace.Planovac
 
 @Composable
 fun SeznamMestObrazovka(
     onMestoKliknuto: (Int) -> Unit,
-    viewModel: MestaViewModel = hiltViewModel()
+    viewModel: MestaViewModel = hiltViewModel(),
+    providerVm: ProviderTestViewModel = hiltViewModel()
 ) {
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -43,7 +47,8 @@ fun SeznamMestObrazovka(
                     text = stringResource(R.string.mesta_titulek),
                     style = MaterialTheme.typography.headlineSmall
                 )
-                Row {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    TlacitkoExportCsv(mesta = stav.mesta)
                     TextButton(onClick = viewModel::prepniJednotku) {
                         Text(stringResource(R.string.prepnout_jednotky))
                     }
@@ -63,6 +68,25 @@ fun SeznamMestObrazovka(
                     Text("Aktualizovat hned")
                 }
             }
+            Row(
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Button(onClick = { providerVm.otestuj() }) {
+                    Text("Provider: vše")
+                }
+                Button(onClick = {
+                    providerVm.otestuj(ContentUris.withAppendedId(MestaKontrakt.URI_MESTA, 2L))
+                }) {
+                    Text("ID 2")
+                }
+                Button(onClick = {
+                    providerVm.otestuj("content://cz.utb.meteodenik.provider/pocasi".toUri())
+                }) {
+                    Text("Chybné URI")
+                }
+            }
+            HistorieSekce()
             SeznamMestObsah(
                 stav = stav,
                 onHledanyTextZmenen = viewModel::onHledanyTextZmenen,

@@ -80,6 +80,12 @@
     <string name="akce_smazat">Delete</string>
     <string name="seznam_prazdny">No cities yet. Search and add your first city.</string>
 
+    <string name="export_csv">Export CSV</string>
+    <string name="export_csv_popis">Share CSV export</string>
+    <string name="export_chooser">Share Weather Diary</string>
+    <string name="export_selhal">CSV export failed.</string>
+    <string name="vyber_obrazek">Choose city image</string>
+    <string name="obrazek_mesta">City image</string>
 
     <plurals name="mesta_pocet">
         <item quantity="one">%1$d city</item>

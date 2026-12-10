@@ -1,17 +1,21 @@
 package cz.utb.meteodenik.ui.detail
 
 import android.content.res.Configuration
+import android.net.Uri
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -22,8 +26,11 @@ import cz.utb.meteodenik.R
 import cz.utb.meteodenik.model.MeteoZaznam
 import cz.utb.meteodenik.model.Mesto
 import cz.utb.meteodenik.model.StavPocasi
+import cz.utb.meteodenik.ui.ObrazekMestaViewModel
+import cz.utb.meteodenik.ui.VyberObrazkuProMesto
 import cz.utb.meteodenik.ui.popisStavu
 import cz.utb.meteodenik.ui.theme.MeteoDenikTheme
+import kotlinx.coroutines.flow.flowOf
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
@@ -32,12 +39,21 @@ private val formatCasu: DateTimeFormatter = DateTimeFormatter.ofPattern("d. M. y
 @Composable
 fun DetailObrazovka(
     onZpet: () -> Unit,
-    viewModel: DetailViewModel = hiltViewModel()
+    viewModel: DetailViewModel = hiltViewModel(),
+    obrazekVm: ObrazekMestaViewModel = hiltViewModel()
 ) {
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
+    val mestoId = stav.mesto?.id
+    val adresa by remember(mestoId) {
+        if (mestoId != null) obrazekVm.adresa(mestoId) else flowOf(null)
+    }.collectAsStateWithLifecycle(initialValue = null)
 
     DetailObsah(
         stav = stav,
+        obrazekAdresa = adresa,
+        onObrazekVybran = { uri ->
+            if (mestoId != null) obrazekVm.uloz(mestoId, uri.toString())
+        },
         onZpet = onZpet
     )
 }
@@ -45,6 +61,8 @@ fun DetailObrazovka(
 @Composable
 private fun DetailObsah(
     stav: DetailUiState,
+    obrazekAdresa: String?,
+    onObrazekVybran: (Uri) -> Unit,
     onZpet: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -53,6 +71,7 @@ private fun DetailObsah(
             modifier = Modifier
                 .padding(insety)
                 .padding(16.dp)
+                .verticalScroll(rememberScrollState())
         ) {
             val mesto = stav.mesto
             if (mesto == null) {
@@ -98,6 +117,12 @@ private fun DetailObsah(
                         modifier = Modifier.padding(top = 8.dp)
                     )
                 }
+
+                Spacer(modifier = Modifier.height(16.dp))
+                VyberObrazkuProMesto(
+                    ulozenaAdresa = obrazekAdresa,
+                    onVybrano = onObrazekVybran
+                )
             }
 
             Button(
@@ -126,6 +151,8 @@ private fun DetailObsahPreview() {
                     stav = StavPocasi.POLOJASNO
                 )
             ),
+            obrazekAdresa = null,
+            onObrazekVybran = {},
             onZpet = {}
         )
     }
@@ -137,6 +164,8 @@ private fun DetailObsahNeznamePreview() {
     MeteoDenikTheme {
         DetailObsah(
             stav = DetailUiState(mesto = null),
+            obrazekAdresa = null,
+            onObrazekVybran = {},
             onZpet = {}
         )
     }

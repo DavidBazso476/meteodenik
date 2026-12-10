@@ -1,5 +1,6 @@
 package cz.utb.meteodenik.data
 
+import android.util.Log
 import cz.utb.meteodenik.data.local.MestoDao
 import cz.utb.meteodenik.data.local.MestoEntity
 import cz.utb.meteodenik.data.local.ZaznamEntity
@@ -26,6 +27,7 @@ class MeteoRepositoryImpl @Inject constructor(
         dao.sledujMestaSMerenimi().map { radky -> radky.map { it.doDomeny() } }
 
     override suspend fun obnovPocasi(vynutit: Boolean): DuvodSelhani? {
+        Log.d("Vlakna", "obnovPocasi(): ${Thread.currentThread().name}")
         var prvniChyba: DuvodSelhani? = null
         for (mesto in dao.nactiMesta()) {
             when (val v = bezpecneVolani {
